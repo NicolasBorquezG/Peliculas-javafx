@@ -1,20 +1,21 @@
-# Chocolatería Dulce Cacao
+# VideoClub CineClic
 
-Aplicación de escritorio desarrollada con JavaFX para gestionar lotes de producción de una chocolatería. Permite registrar lotes con azúcar o sin azúcar, administrar sus clientes, consultar el estado de producción y avanzar cada lote por el flujo de trabajo.
+Aplicación de escritorio para administrar el catálogo de películas de un videoclub. Está desarrollada con JavaFX, Maven y Oracle Database, y permite gestionar películas físicas y digitales, sus clientes y el flujo de estados de alquiler.
 
 ## Funcionalidades
 
-- Crear, editar y eliminar lotes.
-- Registrar clientes por RUT y reutilizarlos en nuevos lotes.
-- Diferenciar lotes con azúcar y lotes sin azúcar.
-- Buscar lotes por código, RUT o nombre del cliente.
-- Filtrar lotes por tipo.
-- Avanzar el estado de un lote:
-  `En preparacion` -> `En reposo` -> `Listo para venta` -> `Vendido`.
-- Bloquear la edición y eliminación de lotes vendidos.
-- Mostrar cantidad total de lotes, costo acumulado y descuentos aplicados.
-- Aplicar un descuento del 10% a los lotes de clientes con tres o más lotes.
-- Identificar visualmente el estado de cada lote mediante colores.
+- Registrar películas físicas o digitales.
+- Asociar una película a un cliente mediante RUT.
+- Reutilizar clientes existentes al introducir un RUT conocido.
+- Buscar por código, RUT o nombre del cliente.
+- Filtrar el catálogo por tipo de película.
+- Editar los datos de una película.
+- Avanzar el estado de alquiler:
+  `Disponible` -> `Reservada` -> `En alquiler` -> `Devuelta`.
+- Eliminar películas que todavía no han sido devueltas.
+- Mostrar cantidad de películas, costo total y descuentos aplicados.
+- Aplicar un descuento del 10% a las películas de clientes con tres o más registros.
+- Diferenciar visualmente los estados mediante colores.
 
 ## Tecnologías
 
@@ -22,7 +23,7 @@ Aplicación de escritorio desarrollada con JavaFX para gestionar lotes de produc
 - JavaFX 21
 - Maven
 - Oracle Database
-- JDBC / Oracle JDBC (`ojdbc11`)
+- JDBC y Oracle JDBC (`ojdbc11`)
 - Oracle Wallet (`oraclepki`)
 - Lombok
 - FXML y CSS
@@ -31,9 +32,9 @@ Aplicación de escritorio desarrollada con JavaFX para gestionar lotes de produc
 
 - JDK 17 o superior.
 - Maven 3.8 o superior.
-- Acceso a una base de datos Oracle.
-- Wallet de Oracle configurado para la conexión.
-- Conexión de red habilitada hacia el servidor Oracle.
+- Acceso a una instancia de Oracle Database.
+- Wallet de Oracle configurado, si la conexión usa TNS.
+- Conectividad de red hacia el servidor Oracle.
 
 Comprueba las herramientas instaladas:
 
@@ -44,11 +45,17 @@ mvn -version
 
 ## Configuración de la base de datos
 
-El script [`scripts/chocolates_oracle.sql`](scripts/chocolates_oracle.sql) crea las tablas `cliente` y `lote`, sus restricciones y datos ficticios de prueba.
+El script [`scripts/peliculas_oracle.sql`](scripts/peliculas_oracle.sql) crea las tablas `cliente` y `pelicula`, sus restricciones y datos de prueba.
 
-Ejecuta el script en tu esquema de Oracle mediante SQL Developer, SQLcl o SQL*Plus. El script elimina las tablas existentes antes de crear las nuevas, por lo que debe ejecutarse únicamente en una base de datos de desarrollo.
+Ejecuta el script en el esquema de desarrollo con SQL Developer, SQLcl o SQL*Plus:
 
-La conexión se configura en [`ConexionBD.java`](src/main/java/cl/elprofecarreno/app/conexion/ConexionBD.java):
+```sql
+@scripts/peliculas_oracle.sql
+```
+
+El script elimina las tablas existentes antes de crear las nuevas. Úsalo únicamente en una base de datos de desarrollo.
+
+La conexión se define en [`ConexionBD.java`](src/main/java/cl/elprofecarreno/app/conexion/ConexionBD.java):
 
 ```java
 private static final String RUTA_WALLET = "...";
@@ -57,9 +64,9 @@ private static final String USUARIO = "...";
 private static final String CLAVE = "...";
 ```
 
-Reemplaza los valores por los correspondientes a tu entorno. La ruta del wallet debe apuntar a la carpeta que contiene el archivo `tnsnames.ora`, y el alias de la URL debe coincidir con uno definido en ese archivo.
+Reemplaza estos valores por los de tu entorno. La ruta del wallet debe apuntar al directorio que contiene `tnsnames.ora`, y el alias debe existir en ese archivo.
 
-> **Seguridad:** no publiques credenciales reales ni wallets en el repositorio. Para un entorno compartido, se recomienda mover la conexión a variables de entorno o a un archivo local fuera del control de versiones.
+> **Seguridad:** el archivo actual contiene una ruta de wallet y credenciales específicas del entorno. Antes de compartir el proyecto, reemplázalos por variables de entorno o por un archivo de configuración local excluido del control de versiones. Nunca publiques credenciales reales ni archivos del wallet.
 
 ## Ejecución
 
@@ -69,39 +76,46 @@ Desde la raíz del proyecto:
 mvn clean javafx:run
 ```
 
-También puedes compilar el proyecto con:
-
-```bash
-mvn clean compile
-```
-
-La clase principal está configurada en el plugin de JavaFX:
+La clase principal configurada en `pom.xml` es:
 
 ```text
 cl.elprofecarreno.app/cl.elprofecarreno.app.App
 ```
 
-## Estructura del proyecto
+## Estado actual del repositorio
 
-```text
-src/main/java
-├── cl/elprofecarreno/app
-│   ├── App.java                  # Punto de entrada JavaFX
-│   ├── conexion/                 # Conexión JDBC con Oracle
-│   ├── controller/               # Controladores de las vistas
-│   ├── dao/                      # Interfaces, implementaciones y entidades
-│   └── util/                     # Reglas de negocio
-└── module-info.java
+El controlador y el módulo hacen referencia a clases de los paquetes `dao` y `dao.entity`, pero esas clases no están incluidas en `src/main/java`. Por esta razón, una compilación limpia falla actualmente con errores de símbolos no encontrados.
 
-src/main/resources
-├── styles/styles.css             # Estilos de la interfaz
-└── views/
-    ├── home.fxml                 # Vista principal
-    └── form-lote.fxml            # Formulario de lotes
+Para que el proyecto compile, deben añadirse al repositorio las clases fuente correspondientes a:
 
-scripts/
-└── chocolates_oracle.sql         # Creación de esquema y datos de prueba
+- `PeliculaDAO` y `PeliculaDAOImpl`.
+- `ClienteDAO` y `ClienteDAOImpl`.
+- `DAOException`.
+- Las entidades `Pelicula`, `PeliculaFisica`, `PeliculaDigital`, `Cliente` y sus enumeraciones.
+
+Puedes verificar el estado de compilación con:
+
+```bash
+mvn clean compile
 ```
+
+## Reglas de negocio
+
+Las reglas están concentradas en [`ReglasNegocio.java`](src/main/java/cl/elprofecarreno/app/util/ReglasNegocio.java):
+
+- Máximo de 5 películas por cliente.
+- Máximo de 8 películas físicas no devueltas.
+- Máximo de 6 películas digitales no devueltas.
+- Descuento del 10% desde 3 películas por cliente.
+
+La interfaz también aplica estas reglas:
+
+- El código debe tener formato `PEL` seguido de cuatro dígitos.
+- El año debe estar entre 1900 y 2100.
+- La duración debe estar entre 1 y 300 minutos.
+- Las horas de alquiler deben estar entre 1 y 72.
+- Solo se puede avanzar al estado siguiente.
+- Las películas devueltas no se pueden editar, eliminar ni avanzar.
 
 ## Modelo de datos
 
@@ -112,24 +126,35 @@ scripts/
 - `nombre_completo`: nombre del cliente.
 - `telefono`: teléfono de nueve dígitos.
 
-### `lote`
+### `pelicula`
 
-- `id_lote`: identificador generado automáticamente.
-- `codigo`: código único con formato `CH0001`.
-- `nombre_producto`, `peso_neto_gramos`, `porcentaje_cacao`, `precio_base`.
-- `estado`: preparación, reposo, listo para venta o vendido.
-- `tipo`: `Con azucar` o `Sin azucar`.
+- `id_pelicula`: identificador generado automáticamente.
+- `codigo`: código único con formato `PEL0001`.
+- `titulo`, `anio`, `duracion_minutos`, `genero`, `estado`, `tipo`.
 - `id_cliente`: referencia al cliente.
-- Campos específicos:
-  - Con azúcar: `cantidad_azucar_gramos` y `tipo_azucar`.
-  - Sin azúcar: `edulcorante` y `nivel_dulzor`.
+- Campos de película física: `formato_disco`, `estado_conservacion`.
+- Campos de película digital: `resolucion`, `horas_alquiler`.
 
-## Validaciones principales
+## Estructura del proyecto
 
-- Código de lote con formato `CH` seguido de cuatro dígitos.
-- Peso entre 10 y 5000 gramos.
-- Porcentaje de cacao entre 1 y 100.
-- Precio base mayor que cero.
-- RUT y teléfono con formatos definidos por la base de datos.
-- El código de un lote no se modifica después de su creación.
-- Un lote vendido no puede editarse, eliminarse ni avanzar de estado.
+```text
+src/main/java/
+├── module-info.java
+└── cl/elprofecarreno/app/
+    ├── App.java                    # Punto de entrada JavaFX
+    ├── conexion/                   # Conexión JDBC con Oracle
+    ├── controller/
+    │   ├── HomeController.java     # Interfaz y operaciones principales
+    │   └── dto/                    # Objetos para la vista
+    └── util/
+        └── ReglasNegocio.java      # Constantes de reglas de negocio
+
+src/main/resources/
+├── styles/styles.css
+└── views/home.fxml
+
+scripts/
+└── peliculas_oracle.sql            # Esquema y datos de prueba
+```
+
+Los paquetes `dao` y `dao.entity` aparecen referenciados por el controlador, pero actualmente no están presentes en el árbol fuente.
