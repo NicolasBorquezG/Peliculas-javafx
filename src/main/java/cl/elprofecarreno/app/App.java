@@ -8,8 +8,8 @@ import javafx.stage.Stage;
 
 public class App extends Application {
 
-    public static final double HOME_WIDTH  = 1180;
-    public static final double HOME_HEIGHT = 720;
+    public static final double HOME_WIDTH  = 960;
+    public static final double HOME_HEIGHT = 640;
 
     @Override public void start(Stage stage) throws Exception {
         Parent root = getLoadFXML("/views/home");

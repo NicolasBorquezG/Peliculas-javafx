@@ -6,7 +6,7 @@
            fx:controller="cl.elprofecarreno.app.controller.HomeController"
            fx:id="rootPane">
 
-    <VBox fx:id="homeRoot" styleClass="root-pane" spacing="10" prefWidth="1180" prefHeight="720">
+    <VBox fx:id="homeRoot" styleClass="root-pane" spacing="10" prefWidth="960" prefHeight="640">
         <Label text="VideoClub CineClic" styleClass="titulo-app"/>
 
         <HBox spacing="15" alignment="CENTER_LEFT">

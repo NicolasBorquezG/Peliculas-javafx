@@ -8,6 +8,7 @@ public enum Resolucion {
     public double getRecargo() { return recargo; }
     @Override public String toString() { return valor; }
     public static Resolucion fromValor(String v) {
+        if ("UHD_4K".equals(v)) return UHD_4K;
         for (Resolucion r : values()) if (r.valor.equals(v)) return r;
         throw new IllegalArgumentException("Resolucion invalida: " + v);
     }

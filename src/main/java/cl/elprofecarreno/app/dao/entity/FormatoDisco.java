@@ -8,6 +8,7 @@ public enum FormatoDisco {
     public double getBase() { return base; }
     @Override public String toString() { return valor; }
     public static FormatoDisco fromValor(String v) {
+        if ("BLU_RAY".equals(v)) return BLU_RAY;
         for (FormatoDisco f : values()) if (f.valor.equals(v)) return f;
         throw new IllegalArgumentException("Formato invalido: " + v);
     }

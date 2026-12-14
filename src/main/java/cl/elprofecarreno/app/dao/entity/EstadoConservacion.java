@@ -8,7 +8,7 @@ public enum EstadoConservacion {
     public double getAjuste() { return ajuste; }
     @Override public String toString() { return valor; }
     public static EstadoConservacion fromValor(String v) {
-        for (EstadoConservacion e : values()) if (e.valor.equals(v)) return e;
+        for (EstadoConservacion e : values()) if (e.valor.equalsIgnoreCase(v)) return e;
         throw new IllegalArgumentException("Estado de conservacion invalido: " + v);
     }
 }

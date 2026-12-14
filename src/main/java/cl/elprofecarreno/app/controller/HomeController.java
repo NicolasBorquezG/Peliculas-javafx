@@ -165,7 +165,11 @@ public class HomeController {
             actualizarIndicadores();
             aplicarFiltros();
         } catch (DAOException e) {
-            alerta(Alert.AlertType.ERROR, "Base de datos", e.getMessage());
+            Throwable causa = e.getCause();
+            String detalle = causa == null || causa.getMessage() == null
+                    ? e.getMessage()
+                    : e.getMessage() + ": " + causa.getMessage();
+            alerta(Alert.AlertType.ERROR, "Base de datos", detalle);
         }
     }
 
@@ -234,9 +238,17 @@ public class HomeController {
             modal.initOwner(tblPeliculas.getScene().getWindow());
             modal.initModality(Modality.WINDOW_MODAL);
             modal.setTitle(pelicula == null ? "Nueva pelicula" : "Editar pelicula " + pelicula.getCodigo());
-            Scene sc = new Scene(formRoot);
+            ScrollPane formScroll = new ScrollPane(formRoot);
+            formScroll.setFitToWidth(true);
+            formScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+            formScroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            formScroll.getStyleClass().add("form-scroll-pane");
+            Scene sc = new Scene(formScroll);
             sc.getStylesheets().add(App.class.getResource("/styles/styles.css").toExternalForm());
             modal.setScene(sc);
+            if (pelicula == null) {
+                modal.setHeight(960);
+            }
             modal.showAndWait();
         } catch (Exception e) {
             alerta(Alert.AlertType.ERROR, "Formulario", "No se pudo abrir: " + e.getMessage());

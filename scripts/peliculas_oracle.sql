@@ -10,8 +10,8 @@ CREATE TABLE cliente (
     telefono        VARCHAR2(9)   NOT NULL,
     CONSTRAINT pk_cliente    PRIMARY KEY (id_cliente),
     CONSTRAINT uk_cliente_rut UNIQUE (rut),
-    CONSTRAINT ck_cliente_rut CHECK (REGEXP_LIKE(rut, '^\d{1,2}\.\d{3}\.\d{3}-[\dKk]$')),
-    CONSTRAINT ck_cliente_tel CHECK (REGEXP_LIKE(telefono, '^\d{9}$'))
+    CONSTRAINT ck_cliente_rut CHECK (REGEXP_LIKE(rut, '^[0-9]{1,2}\.[0-9]{3}\.[0-9]{3}-[0-9Kk]$')),
+    CONSTRAINT ck_cliente_tel CHECK (REGEXP_LIKE(telefono, '^[0-9]{9}$'))
 );
 
 CREATE TABLE pelicula (
@@ -44,10 +44,10 @@ INSERT INTO cliente (rut, nombre_completo, telefono) VALUES ('9.876.543-2', 'Bru
 INSERT INTO pelicula (codigo, titulo, anio, duracion_minutos, genero, estado, tipo,
                       id_cliente, formato_disco, estado_conservacion)
 VALUES ('PEL0001', 'Matrix', 1999, 136, 'CienciaFiccion', 'Disponible', 'Fisica',
-        (SELECT id_cliente FROM cliente WHERE rut = '12.345.678-9'), 'BLU_RAY', 'BUENO');
+        (SELECT id_cliente FROM cliente WHERE rut = '12.345.678-9'), 'BluRay', 'Bueno');
 
 INSERT INTO pelicula (codigo, titulo, anio, duracion_minutos, genero, estado, tipo,
                       id_cliente, resolucion, horas_alquiler)
 VALUES ('PEL0002', 'Dune', 2021, 155, 'CienciaFiccion', 'Reservada', 'Digital',
-        (SELECT id_cliente FROM cliente WHERE rut = '9.876.543-2'), 'UHD_4K', 24);
+        (SELECT id_cliente FROM cliente WHERE rut = '9.876.543-2'), '4K', 24);
 COMMIT;
