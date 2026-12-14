@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="cl.elprofecarreno.app.controller.HomeController"
+           fx:id="rootPane">
+
+    <VBox fx:id="homeRoot" styleClass="root-pane" spacing="10" prefWidth="1180" prefHeight="720">
+        <Label text="VideoClub CineClic" styleClass="titulo-app"/>
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+            <Label fx:id="lblCantidad" styleClass="indicador"/>
+            <Label fx:id="lblTotal" styleClass="indicador"/>
+            <Label fx:id="lblDescuentoInfo" styleClass="indicador-sec"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBusqueda" promptText="Código, RUT o nombre del cliente" prefWidth="280"/>
+            <Label text="Tipo:"/>
+            <ComboBox fx:id="cmbFiltroTipo" prefWidth="150"/>
+        </HBox>
+
+        <TableView fx:id="tblPeliculas" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="CÓDIGO" prefWidth="90"/>
+                <TableColumn fx:id="colTipo" text="TIPO" prefWidth="90"/>
+                <TableColumn fx:id="colTitulo" text="TÍTULO" prefWidth="220"/>
+                <TableColumn fx:id="colCliente" text="CLIENTE" prefWidth="280"/>
+                <TableColumn fx:id="colEstado" text="ESTADO" prefWidth="140"/>
+                <TableColumn fx:id="colCosto" text="COSTO" prefWidth="110"/>
+            </columns>
+        </TableView>
+
+        <HBox spacing="10">
+            <Button fx:id="btnNuevo" text="Nueva película" onAction="#abrirNuevo"/>
+            <Button fx:id="btnEditar" text="Editar" onAction="#abrirEditar"/>
+            <Button fx:id="btnAvanzar" text="Avanzar estado" onAction="#avanzarEstado"/>
+            <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar"/>
+        </HBox>
+    </VBox>
+
+    <VBox fx:id="formRoot" styleClass="root-pane" spacing="10"
+          prefWidth="540" prefHeight="720" visible="false" managed="false">
+        <Label fx:id="lblTitulo" styleClass="titulo-form"/>
+
+        <TitledPane text="Cliente" collapsible="false">
+            <GridPane hgap="10" vgap="8">
+                <Label text="RUT:" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtRut" promptText="12.345.678-9"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Nombre:" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtNombreCliente"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Teléfono:" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtTelefono" promptText="9 dígitos"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="80"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane text="Datos de la película" collapsible="false">
+            <GridPane hgap="10" vgap="8">
+                <Label text="Código:" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="PEL0001"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Tipo:" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbTipo" prefWidth="200" promptText="Seleccione tipo"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Título:" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtTitulo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Año:" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtAnio" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="Duración (min):" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtDuracion" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Género:" GridPane.rowIndex="5"/>
+                <ComboBox fx:id="cmbGenero" prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Estado:" GridPane.rowIndex="6"/>
+                <ComboBox fx:id="cmbEstado" prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane fx:id="tpFisica" text="Película física"
+                    collapsible="false" disable="true">
+            <GridPane hgap="10" vgap="8">
+                <Label text="Formato:" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbFormatoDisco" prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Conservación:" GridPane.rowIndex="1"/>
+                <ComboBox fx:id="cmbEstadoConservacion" prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <TitledPane fx:id="tpDigital" text="Película digital"
+                    collapsible="false" disable="true">
+            <GridPane hgap="10" vgap="8">
+                <Label text="Resolución:" GridPane.rowIndex="0"/>
+                <ComboBox fx:id="cmbResolucion" prefWidth="200"
+                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Horas alquiler (1-72):" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtHorasAlquiler"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="btnGuardar" text="Guardar"
+                    onAction="#guardar" defaultButton="true"/>
+            <Button text="Cancelar" onAction="#cancelar" cancelButton="true"/>
+        </HBox>
+    </VBox>
+</StackPane>

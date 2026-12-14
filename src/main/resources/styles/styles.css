@@ -1,0 +1,57 @@
+/* ===== Tema Cine (I1): negro, rojo, dorado ===== */
+.root-pane {
+    -fx-background-color: linear-gradient(to bottom, #1b1b1b, #2a2a2a);
+    -fx-padding: 16;
+    -fx-font-family: "Segoe UI";
+}
+
+.titulo-app, .titulo-form {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f5c542;
+}
+.titulo-form { -fx-font-size: 18px; }
+
+.label { -fx-text-fill: #e9e9e9; }
+
+.indicador {
+    -fx-background-color: #b22222;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-font-weight: bold;
+}
+.indicador-sec { -fx-text-fill: #f5c542; -fx-font-style: italic; }
+
+.button {
+    -fx-background-color: #b22222;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+}
+.button:hover   { -fx-background-color: #8b1a1a; }
+.button:disabled{ -fx-opacity: 0.5; }
+
+.text-field, .combo-box, .table-view {
+    -fx-background-color: #2f2f2f;
+    -fx-background-radius: 4;
+    -fx-border-color: #b22222;
+    -fx-border-radius: 4;
+    -fx-text-fill: #f0f0f0;
+}
+.table-view .column-header-background { -fx-background-color: #b22222; }
+.table-view .column-header .label    { -fx-text-fill: #ffffff; -fx-font-weight: bold; }
+.table-row-cell                       { -fx-background-color: #2a2a2a; -fx-text-fill: #f0f0f0; }
+.table-row-cell .text                 { -fx-fill: #f0f0f0; }
+
+.titled-pane > .title {
+    -fx-background-color: #b22222;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+/* I2: color de fila por estado */
+.table-row-cell.row-disponible  { -fx-background-color: #2e7d32; } /* verde */
+.table-row-cell.row-reservada   { -fx-background-color: #b8860b; } /* mostaza */
+.table-row-cell.row-en-alquiler { -fx-background-color: #b22222; } /* rojo */
+.table-row-cell.row-devuelta    { -fx-background-color: #4a4a4a; } /* gris */
+.table-row-cell.row-devuelta .text { -fx-fill: #c9c9c9; -fx-font-style: italic; }
